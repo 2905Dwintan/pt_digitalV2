@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Edit Social Media')
+@section('title', 'edit social-media')
 
 @section('content')
 <div class="card">
@@ -14,6 +14,7 @@
 
             <div class="row">
                 <div class="col-md-6">
+                    {{-- Name Account --}}
                     <div class="mb-3">
                         <label for="name_account" class="form-label">Name Account</label>
                         <input type="text"
@@ -27,6 +28,7 @@
                         @enderror
                     </div>
 
+                    {{-- Link --}}
                     <div class="mb-3">
                         <label for="link" class="form-label">Link</label>
                         <input type="url"
@@ -40,6 +42,7 @@
                         @enderror
                     </div>
 
+                    {{-- Platform --}}
                     <div class="mb-3">
                         <label for="platform" class="form-label">Platform</label>
                         <select class="form-select @error('platform') is-invalid @enderror"
@@ -47,14 +50,9 @@
                                 name="platform"
                                 required>
                             <option value="" selected>Select platform</option>
-                            <option value="Instagram" {{ $socialMedia->platform == 'Instagram' ? 'selected' : '' }}>Instagram</option>
-                            <option value="Facebook"  {{ $socialMedia->platform == 'Facebook'  ? 'selected' : '' }}>Facebook</option>
-                            <option value="Twitter"   {{ $socialMedia->platform == 'Twitter'   ? 'selected' : '' }}>Twitter</option>
-                            <option value="LinkedIn"  {{ $socialMedia->platform == 'LinkedIn'  ? 'selected' : '' }}>LinkedIn</option>
-                            <option value="YouTube"   {{ $socialMedia->platform == 'YouTube'   ? 'selected' : '' }}>YouTube</option>
-                            <option value="TikTok"    {{ $socialMedia->platform == 'TikTok'    ? 'selected' : '' }}>TikTok</option>
-                            <option value="Pinterest" {{ $socialMedia->platform == 'Pinterest' ? 'selected' : '' }}>Pinterest</option>
-                            <option value="Other"     {{ $socialMedia->platform == 'Other'     ? 'selected' : '' }}>Other</option>
+                            @foreach (['Instagram','Facebook','Twitter','LinkedIn','YouTube','TikTok','Pinterest','Other'] as $p)
+                                <option value="{{ $p }}" {{ old('platform', $socialMedia->platform) == $p ? 'selected' : '' }}>{{ $p }}</option>
+                            @endforeach
                         </select>
                         @error('platform')
                             <div class="invalid-feedback">{{ $message }}</div>
@@ -63,6 +61,7 @@
                 </div>
 
                 <div class="col-md-6">
+                    {{-- Photo --}}
                     <div class="mb-3">
                         <label for="photo" class="form-label">Photo</label>
                         @if($socialMedia->photo)
@@ -83,6 +82,32 @@
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                         <div class="form-text">Recommended size: 300x300 pixels, Max 2MB</div>
+                    </div>
+
+                    {{-- Status Active/Inactive --}}
+                    <div class="mb-3">
+                        <label class="form-label d-block">Status</label>
+                        <div class="form-check">
+                            <input class="form-check-input"
+                                   type="radio"
+                                   name="active"
+                                   id="active_yes"
+                                   value="1"
+                                   {{ old('active', $socialMedia->active) == '1' ? 'checked' : '' }}>
+                            <label class="form-check-label" for="active_yes">Active</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input"
+                                   type="radio"
+                                   name="active"
+                                   id="active_no"
+                                   value="0"
+                                   {{ old('active', $socialMedia->active) == '0' ? 'checked' : '' }}>
+                            <label class="form-check-label" for="active_no">Inactive</label>
+                        </div>
+                        @error('active')
+                            <div class="text-danger small">{{ $message }}</div>
+                        @enderror
                     </div>
                 </div>
             </div>

@@ -53,8 +53,10 @@ class SocialMediaController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(SocialMedia $socialMedia)
+    public function edit($id)
     {
+        // dd($socialMedia);
+        $socialMedia = SocialMedia::find($id);
         return view('social-media.edit', compact('socialMedia'));
     }
 

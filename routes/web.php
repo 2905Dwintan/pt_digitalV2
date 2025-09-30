@@ -32,7 +32,21 @@ use App\Http\Controllers\Frontend\TestimonialsFrontendController;
 |--------------------------------------------------------------------------
 */
 
-Route::get('/', [PublicController::class, 'index'])->name('home');
+
+Route::get('/', [HomeFrontendController::class, 'index']);
+Route::get('/aboutus', [AboutUsFrontendController::class, 'index']);
+Route::get('/services', [ServicesFrontendController::class, 'index']);
+Route::get('/tenagakerja', [TenagaKerjaFrontendController::class, 'index']);
+Route::get('/gallery', [GalleryFrontendController::class, 'index']);
+Route::get('testimonials', [TestimonialsFrontendController::class, 'index']);
+Route::get('/sejarah', [SejarahFrontendController::class, 'index']);
+Route::get('/partners', [PartnersFrontendController::class, 'index']);
+Route::get('/contactus', [ContactusFrontendController::class, 'index']);
+Route::get('/mediasocial', [MediaSocialFrontendController::class, 'index']);
+
+
+
+Route::get('admin/home', [PublicController::class, 'index'])->name('home');
 
 /*
 |--------------------------------------------------------------------------
@@ -74,15 +88,4 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('admin/social-media', SocialMediaController::class);
         Route::resource('admin/projects', ProjectController::class);
     });
-
-    Route::get('/', [HomeFrontendController::class, 'index']);
-    Route::get('/aboutus', [AboutUsFrontendController::class, 'index']);
-    Route::get('/services', [ServicesFrontendController::class, 'index']);
-    Route::get('/tenagakerja', [TenagaKerjaFrontendController::class, 'index']);
-    Route::get('/gallery', [GalleryFrontendController::class, 'index']);
-    Route::get('testimonials', [TestimonialsFrontendController::class, 'index']);
-    Route::get('/sejarah', [SejarahFrontendController::class, 'index']);
-    Route::get('/partners', [PartnersFrontendController::class, 'index']);
-    Route::get('/contactus', [ContactusFrontendController::class, 'index']);
-    Route::get('/mediasocial', [MediaSocialFrontendController::class, 'index']);
 });
