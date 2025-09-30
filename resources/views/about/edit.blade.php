@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Edit About')
+@section('title', 'Edit about')
 
 @section('content')
 <div class="card">

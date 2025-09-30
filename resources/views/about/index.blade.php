@@ -44,7 +44,7 @@
                 <a href="{{ route('about.edit', $about) }}" class="btn btn-primary">
                     <i class="bx bx-edit-alt me-1"></i> Edit
                 </a>
-                <form action="{{ route('about.destroy', $about) }}" method="POST" class="d-inline">
+               <form action="{{ route('about.store' $about->id) }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this about content?')">

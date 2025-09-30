@@ -50,10 +50,10 @@
                         <td>{{ $socialMedia->platform }}</td>
                         <td>
                             <div class="d-flex gap-2">
-                                <a href="{{ route('social-media.edit', $socialMedia) }}" class="btn btn-sm btn-warning">
+                                <a href="{{ route('social-media.edit', $socialMedia->id) }}" class="btn btn-sm btn-warning">
                                     <i class="bx bx-edit-alt me-1"></i> Edit
                                 </a>
-                                <form action="{{ route('social-media.destroy', $socialMedia) }}" method="POST" class="d-inline">
+                                <form action="{{ route('social-media.destroy', $socialMedia->id) }}" method="POST" class="d-inline">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-sm btn-danger"
